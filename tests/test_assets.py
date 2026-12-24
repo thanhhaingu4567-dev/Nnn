@@ -103,6 +103,13 @@ class MdlTests(unittest.TestCase):
                 self.assertTrue(0 <= index < model["num_verts"])
 
 
+class ProgsTests(unittest.TestCase):
+    def test_progs_dat(self):
+        data = (ROOT / "assets" / "progs" / "progs.dat").read_bytes()
+        self.assertGreater(len(data), 1000)
+        self.assertEqual(struct.unpack_from("<i", data, 0)[0], 6)
+
+
 class WavTests(unittest.TestCase):
     def test_sounds(self):
         for name in ("rifle_fire.wav", "rifle_reload.wav", "rifle_draw.wav", "rifle_empty.wav"):

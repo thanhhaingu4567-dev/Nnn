@@ -4,6 +4,8 @@ Module thay `IT_NAILGUN` bằng rifle. Các weapon khác giữ nguyên.
 
 Bản tích hợp sau đây đã được biên dịch thử với `id-Software/quake-rerelease-qc` và FTEQCC target `q1`.
 
+Nếu chỉ cần chạy mod, dùng `assets/progs/progs.dat` đã biên dịch và bỏ qua các bước dưới. Source đầy đủ đã tích hợp nằm trong `quakec/`.
+
 ## 1. Thêm source vào progs.src
 
 Thêm `mw3_defs.qc` ngay sau `defs.qc`.
