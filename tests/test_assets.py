@@ -105,9 +105,11 @@ class MdlTests(unittest.TestCase):
 
 class ProgsTests(unittest.TestCase):
     def test_progs_dat(self):
-        data = (ROOT / "assets" / "progs" / "progs.dat").read_bytes()
-        self.assertGreater(len(data), 1000)
-        self.assertEqual(struct.unpack_from("<i", data, 0)[0], 6)
+        for name in ("progs.dat", "progs-lq1.dat"):
+            with self.subTest(name=name):
+                data = (ROOT / "assets" / "progs" / name).read_bytes()
+                self.assertGreater(len(data), 1000)
+                self.assertEqual(struct.unpack_from("<i", data, 0)[0], 6)
 
 
 class WavTests(unittest.TestCase):

@@ -97,10 +97,10 @@ bind "r" "impulse 17"
 
 ```text
 id1/progs/mw3_rifle.mdl
-id1/mw3/rifle_fire.wav
-id1/mw3/rifle_reload.wav
-id1/mw3/rifle_draw.wav
-id1/mw3/rifle_empty.wav
+id1/sound/mw3/rifle_fire.wav
+id1/sound/mw3/rifle_reload.wav
+id1/sound/mw3/rifle_draw.wav
+id1/sound/mw3/rifle_empty.wav
 ```
 
 ## 9. Biên dịch
@@ -111,4 +111,6 @@ Với source tham chiếu, chạy:
 fteqcc64 -src /path/to/quakec -Tq1
 ```
 
-Sau đó copy `progs.dat` vào `id1/progs/`.
+Sau đó copy `progs.dat` vào `id1/progs.dat`, không copy vào `id1/progs/`.
+
+Với LibreQuake, dùng source `librequake-qcsrc/`, build bằng `fteqcc64 librequake-qcsrc/progs.src -D__LIBREQUAKE__ -O3`, rồi copy `progs-lq1.dat` vào `lq1/progs.dat`. Sound của LibreQuake nằm trong `lq1/sound/mw3/`.
